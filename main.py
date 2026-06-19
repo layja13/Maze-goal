@@ -190,7 +190,7 @@ print(f"Goal found: {solution[0]}\nSteps Taken: {solution[1]}\nGoal Coordenates:
 # ---------------------------------------------------------------------
 # Recursive Best-first Search (RBFS)
 
-#"""
+"""
 # Environment
 environment = Environment(width=WIDTH, height=HEIGHT, seed=SEED, difficulty=DIFFICULTY, agent_position_x=AGENT_POSITION_X, agent_position_y=AGENT_POSITION_Y, goal_position_x=GOAL_POSITION_X, goal_position_y=GOAL_POSITION_Y)
 #environment.show_environment()
@@ -205,5 +205,44 @@ if solution[0]:
     print(f"Goal found: {True}\nGoal Coordenates: ({y_final}, {x_final})")
 else:
     print(f"Goal found: {False}")
+"""
+
+# ---------------------------------------------------------------------
+# Optimisation Strategies
+# ---------------------------------------------------------------------
+
+# Hill Climbing 
+#"""
+# Environment
+environment = Environment(width=WIDTH, height=HEIGHT, seed=SEED, difficulty=DIFFICULTY, agent_position_x=AGENT_POSITION_X, agent_position_y=AGENT_POSITION_Y, goal_position_x=GOAL_POSITION_X, goal_position_y=GOAL_POSITION_Y)
+#environment.show_environment()
+
+from solutions.optimisation_strategies import HillClimbing
+
+hill_climbing = HillClimbing(environment=environment, show_movements=True)
+solution = hill_climbing.solution()
+print(solution)
+
+# Hill Climbing stucks in a local optima easily for the mage-goal environment
+
 #"""
 
+# ---------------------------------------------------------------------
+# Simulated Annealing 
+
+#"""
+# Global variables
+k = 0.998
+
+# Environment
+environment = Environment(width=WIDTH, height=HEIGHT, seed=SEED, difficulty=DIFFICULTY, agent_position_x=AGENT_POSITION_X, agent_position_y=AGENT_POSITION_Y, goal_position_x=GOAL_POSITION_X, goal_position_y=GOAL_POSITION_Y)
+#environment.show_environment()
+
+from solutions.optimisation_strategies import SimulatedAnnealing
+
+simulated_annealing = SimulatedAnnealing(environment=environment, k=k, show_movements=True)
+solution = hill_climbing.solution()
+
+print(f"Goal found: {solution[0]}\nFinal Position: ({solution[1]}, {solution[2]})")
+
+#"""
